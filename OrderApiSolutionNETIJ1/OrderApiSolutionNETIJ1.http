@@ -1,0 +1,79 @@
+@host = http://localhost:5190
+@weatherId = 1
+
+@customerId = 6d9a22e9-3e99-4059-a45f-bb0591497d25
+@orderId = 9229cd48-2045-4ac9-8633-9dff2aef6296
+
+GET {{host}}/weatherforecast/
+Accept: application/json
+
+### Pobierz Komunikat powitalny
+GET {{host}}
+
+# ### Pobierz pojedynczy rekord pogody
+# GET {{host}}/weatherforecast/{{weatherId}}
+
+
+### Pobierz wszystkie zamowienia
+GET {{host}}/orders
+
+
+### Pobierz nowy Guid
+GET {{host}}/NewGuid
+
+
+### Pobierz pojedyncze zamowienie
+GET {{host}}/orders/{{orderId}}
+
+
+### Pobierz pojedyncze zamowienie nieistniejace
+GET {{host}}/orders/00000000-0000-0000-0000-000000000000
+
+
+### Utworzenie elementu
+POST {{host}}/orders
+Content-Type: application/json
+{
+  "CustomerId":"{{customerId}}"
+}
+
+
+### Utworzenie elementu, niepoprawne dane
+POST {{host}}/orders
+Content-Type: application/json
+{
+  "CustomerId":"00000000-0000-0000-0000-000000000000"
+}
+
+
+### Usun pojedyncze zamowienie
+DELETE {{host}}/orders/{{orderId}}
+
+
+### Usun pojedyncze zamowienie nieistniejace
+DELETE {{host}}/orders/00000000-0000-0000-0000-000000000000
+
+
+
+### Zmiana stanu zamowienia na Placed
+PATCH {{host}}/orders/{{orderId}}
+Content-Type: application/json
+{
+  "Status":"Placed"
+}
+
+### Zmiana stanu zamowienia na Paid
+PATCH {{host}}/orders/{{orderId}}
+Content-Type: application/json
+{
+  "Status":"Paid"
+}
+
+
+### Zmiana stanu zamowienia na Shipped
+PATCH {{host}}/orders/{{orderId}}
+Content-Type: application/json
+{
+  "Status":"Shipped"
+}
+
